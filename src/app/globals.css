@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Colors */
+  --color-primary: #17cf54;
+  --color-django-dark: #092e20;
+  --color-background-light: #f6f8f6;
+  --color-background-dark: #112116;
+  --color-surface-dark: #0c1f15;
+  --color-surface-lid: #0f261a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Poppins", sans-serif;
+  --font-accent: "Raleway", sans-serif;
+  --font-logo: "Roboto", sans-serif;
+  --font-display: "Plus Jakarta Sans";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Background Images */
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-mesh: radial-gradient(at 0% 0%, rgba(9, 46, 32, 0.5) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(23, 207, 84, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(9, 46, 32, 0.5) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(5, 16, 10, 1) 0px, transparent 50%);
+  --background-image-schematic-grid: linear-gradient(rgba(23, 207, 84, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 207, 84, 0.1) 1px, transparent 1px);
+
+  /* Background Size */
+  --background-size-schematic: 20px 20px;
+
+  /* Animations */
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-float-medium: float 5s ease-in-out infinite;
+  --animate-float-fast: float 3s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utilities */
+.glass-panel {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass panel variant with semi-transparent background (for use without bg-* class) */
+.glass-panel-transparent {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card-gradient {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(23, 207, 84, 0.15);
+}
+
+/* Glass card variant with gradient background (for use without bg-* class) */
+.glass-card-gradient-bg {
+  background: linear-gradient(135deg, rgba(9, 46, 32, 0.8) 0%, rgba(13, 148, 136, 0.2) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(23, 207, 84, 0.15);
+}
+
+.schematic-bg {
+  background-image:
+    linear-gradient(rgba(23, 207, 84, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 207, 84, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05100A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #17cf54;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #12a542;
 }
